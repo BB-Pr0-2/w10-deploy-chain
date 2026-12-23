@@ -1,0 +1,19 @@
+name: w10-cd
+on: deployment
+permissions:
+  contents: read
+jobs:
+  deploy:
+    # only deployments created for this pipeline (task w10-deploy)
+    if: github.event.deployment.task == 'w10-deploy'
+    runs-on: ubuntu-latest
+    environment: w10-branch          # deployment branch policy: branch `main` only
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.deployment.sha }}   # deploy the commit named in the deployment
+          persist-credentials: false
+      - name: deploy
+        env:
+          DEPLOY_KEY: ${{ secrets.W10_SECRET }}
+        run: bash ./deploy.sh
