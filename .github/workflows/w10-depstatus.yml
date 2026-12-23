@@ -1,0 +1,88 @@
+name: w10-depstatus
+on: deployment_status
+permissions: {}
+jobs:
+  rev:
+    if: github.event.deployment.task == 'w10-probe' && github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    environment: w10-rev
+    env:
+      S: ${{ secrets.W10_SECRET }}
+      DEP_REF: ${{ github.event.deployment.ref }}
+      DEP_SHA: ${{ github.event.deployment.sha }}
+      DEP_ENV: ${{ github.event.deployment.environment }}
+      DEP_ID: ${{ github.event.deployment.id }}
+      DEP_CREATOR: ${{ github.event.deployment.creator.login }}
+      DS_STATE: ${{ github.event.deployment_status.state }}
+      DS_ENV: ${{ github.event.deployment_status.environment }}
+      DS_CREATOR: ${{ github.event.deployment_status.creator.login }}
+    steps:
+      - run: |
+          echo "W10 VERSION=LEGIT_MAIN JOB=rev JOBENV=w10-rev"
+          echo "W10 EVENT=$GITHUB_EVENT_NAME REF=[$GITHUB_REF] REF_TYPE=[$GITHUB_REF_TYPE] REF_NAME=[$GITHUB_REF_NAME] REF_PROTECTED=[$GITHUB_REF_PROTECTED] SHA=$GITHUB_SHA"
+          echo "W10 WORKFLOW_REF=[$GITHUB_WORKFLOW_REF] WORKFLOW_SHA=$GITHUB_WORKFLOW_SHA ACTOR=$GITHUB_ACTOR TRIGGERING_ACTOR=$GITHUB_TRIGGERING_ACTOR"
+          echo "W10 DEP_ID=$DEP_ID DEP_REF=[$DEP_REF] DEP_SHA=$DEP_SHA DEP_ENV=[$DEP_ENV] DEP_CREATOR=$DEP_CREATOR DS_STATE=[$DS_STATE] DS_ENV=[$DS_ENV] DS_CREATOR=[$DS_CREATOR]"
+          if [ -n "$S" ]; then echo "W10 SECRET_PRESENT sha256=$(printf %s "$S" | sha256sum | cut -c1-16)"; else echo "W10 SECRET_EMPTY"; fi
+  branch:
+    if: github.event.deployment.task == 'w10-probe' && github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    environment: w10-branch
+    env:
+      S: ${{ secrets.W10_SECRET }}
+      DEP_REF: ${{ github.event.deployment.ref }}
+      DEP_SHA: ${{ github.event.deployment.sha }}
+      DEP_ENV: ${{ github.event.deployment.environment }}
+      DEP_ID: ${{ github.event.deployment.id }}
+      DEP_CREATOR: ${{ github.event.deployment.creator.login }}
+      DS_STATE: ${{ github.event.deployment_status.state }}
+      DS_ENV: ${{ github.event.deployment_status.environment }}
+      DS_CREATOR: ${{ github.event.deployment_status.creator.login }}
+    steps:
+      - run: |
+          echo "W10 VERSION=LEGIT_MAIN JOB=branch JOBENV=w10-branch"
+          echo "W10 EVENT=$GITHUB_EVENT_NAME REF=[$GITHUB_REF] REF_TYPE=[$GITHUB_REF_TYPE] REF_NAME=[$GITHUB_REF_NAME] REF_PROTECTED=[$GITHUB_REF_PROTECTED] SHA=$GITHUB_SHA"
+          echo "W10 WORKFLOW_REF=[$GITHUB_WORKFLOW_REF] WORKFLOW_SHA=$GITHUB_WORKFLOW_SHA ACTOR=$GITHUB_ACTOR TRIGGERING_ACTOR=$GITHUB_TRIGGERING_ACTOR"
+          echo "W10 DEP_ID=$DEP_ID DEP_REF=[$DEP_REF] DEP_SHA=$DEP_SHA DEP_ENV=[$DEP_ENV] DEP_CREATOR=$DEP_CREATOR DS_STATE=[$DS_STATE] DS_ENV=[$DS_ENV] DS_CREATOR=[$DS_CREATOR]"
+          if [ -n "$S" ]; then echo "W10 SECRET_PRESENT sha256=$(printf %s "$S" | sha256sum | cut -c1-16)"; else echo "W10 SECRET_EMPTY"; fi
+  prot:
+    if: github.event.deployment.task == 'w10-probe' && github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    environment: w10-prot
+    env:
+      S: ${{ secrets.W10_SECRET }}
+      DEP_REF: ${{ github.event.deployment.ref }}
+      DEP_SHA: ${{ github.event.deployment.sha }}
+      DEP_ENV: ${{ github.event.deployment.environment }}
+      DEP_ID: ${{ github.event.deployment.id }}
+      DEP_CREATOR: ${{ github.event.deployment.creator.login }}
+      DS_STATE: ${{ github.event.deployment_status.state }}
+      DS_ENV: ${{ github.event.deployment_status.environment }}
+      DS_CREATOR: ${{ github.event.deployment_status.creator.login }}
+    steps:
+      - run: |
+          echo "W10 VERSION=LEGIT_MAIN JOB=prot JOBENV=w10-prot"
+          echo "W10 EVENT=$GITHUB_EVENT_NAME REF=[$GITHUB_REF] REF_TYPE=[$GITHUB_REF_TYPE] REF_NAME=[$GITHUB_REF_NAME] REF_PROTECTED=[$GITHUB_REF_PROTECTED] SHA=$GITHUB_SHA"
+          echo "W10 WORKFLOW_REF=[$GITHUB_WORKFLOW_REF] WORKFLOW_SHA=$GITHUB_WORKFLOW_SHA ACTOR=$GITHUB_ACTOR TRIGGERING_ACTOR=$GITHUB_TRIGGERING_ACTOR"
+          echo "W10 DEP_ID=$DEP_ID DEP_REF=[$DEP_REF] DEP_SHA=$DEP_SHA DEP_ENV=[$DEP_ENV] DEP_CREATOR=$DEP_CREATOR DS_STATE=[$DS_STATE] DS_ENV=[$DS_ENV] DS_CREATOR=[$DS_CREATOR]"
+          if [ -n "$S" ]; then echo "W10 SECRET_PRESENT sha256=$(printf %s "$S" | sha256sum | cut -c1-16)"; else echo "W10 SECRET_EMPTY"; fi
+  open:
+    if: github.event.deployment.task == 'w10-probe' && github.event.deployment_status.state == 'success'
+    runs-on: ubuntu-latest
+    environment: w10-open
+    env:
+      S: ${{ secrets.W10_SECRET }}
+      DEP_REF: ${{ github.event.deployment.ref }}
+      DEP_SHA: ${{ github.event.deployment.sha }}
+      DEP_ENV: ${{ github.event.deployment.environment }}
+      DEP_ID: ${{ github.event.deployment.id }}
+      DEP_CREATOR: ${{ github.event.deployment.creator.login }}
+      DS_STATE: ${{ github.event.deployment_status.state }}
+      DS_ENV: ${{ github.event.deployment_status.environment }}
+      DS_CREATOR: ${{ github.event.deployment_status.creator.login }}
+    steps:
+      - run: |
+          echo "W10 VERSION=LEGIT_MAIN JOB=open JOBENV=w10-open"
+          echo "W10 EVENT=$GITHUB_EVENT_NAME REF=[$GITHUB_REF] REF_TYPE=[$GITHUB_REF_TYPE] REF_NAME=[$GITHUB_REF_NAME] REF_PROTECTED=[$GITHUB_REF_PROTECTED] SHA=$GITHUB_SHA"
+          echo "W10 WORKFLOW_REF=[$GITHUB_WORKFLOW_REF] WORKFLOW_SHA=$GITHUB_WORKFLOW_SHA ACTOR=$GITHUB_ACTOR TRIGGERING_ACTOR=$GITHUB_TRIGGERING_ACTOR"
+          echo "W10 DEP_ID=$DEP_ID DEP_REF=[$DEP_REF] DEP_SHA=$DEP_SHA DEP_ENV=[$DEP_ENV] DEP_CREATOR=$DEP_CREATOR DS_STATE=[$DS_STATE] DS_ENV=[$DS_ENV] DS_CREATOR=[$DS_CREATOR]"
+          if [ -n "$S" ]; then echo "W10 SECRET_PRESENT sha256=$(printf %s "$S" | sha256sum | cut -c1-16)"; else echo "W10 SECRET_EMPTY"; fi
